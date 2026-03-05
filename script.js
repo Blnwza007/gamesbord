@@ -226,13 +226,17 @@ function loadQuestion() {
   choicesEl.innerHTML = '';
   const letters = ['A', 'B', 'C', 'D'];
 
-  q.choices.forEach((choice, idx) => {
+const indexedChoices = q.choices.map((text, i) => ({ text, i }));
+const shuffledChoices = indexedChoices.sort(() => Math.random() - 0.5);
+const newCorrectIdx = shuffledChoices.findIndex(c => c.i === q.answer);
+
+shuffledChoices.forEach(({ text }, idx) => {
     const btn = document.createElement('button');
     btn.className = 'choice-btn';
-    btn.innerHTML = `<span class="choice-letter">${letters[idx]}</span>${choice}`;
-    btn.onclick = () => selectAnswer(idx, q.answer, q.explain, btn);
+    btn.innerHTML = `<span class="choice-letter">${letters[idx]}</span>${text}`;
+    btn.onclick = () => selectAnswer(idx, newCorrectIdx, q.explain, btn);
     choicesEl.appendChild(btn);
-  });
+});
 
   document.getElementById('feedback').className = 'feedback';
   document.getElementById('btn-next').className  = 'btn-next';
